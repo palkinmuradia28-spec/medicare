@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="MediCare - Online Pharmacy for Medicines, Healthcare and Wellness Products">
+
+    <title>MediCare | Online Pharmacy</title>
+
+    <style>
+        /* =========================
+           GLOBAL STYLES
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7fafa;
+            color: #263238;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #718096;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #087f5b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #056449;
+        }
+
+        .btn-outline {
+            border: 1px solid #087f5b;
+            background: white;
+            color: #087f5b;
+        }
+
+        .btn-outline:hover {
+            background: #087f5b;
+            color: white;
+        }
+
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            background: #075e54;
+            color: white;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .topbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #087f5b;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #263238;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 550px;
+            display: flex;
+            border: 1px solid #d8e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8fbfb;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 13px 16px;
+            outline: none;
+            background: transparent;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            width: 55px;
+            border: none;
+            background: #087f5b;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .header-action {
+            position: relative;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .header-action .icon {
+            font-size: 21px;
+            display: block;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -7px;
+            right: -8px;
+            background: #e03131;
+            color: white;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .nav {
+            border-top: 1px solid #edf1f1;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            padding: 13px 0;
+        }
+
+        .nav a {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            color: #087f5b;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background: linear-gradient(120deg, #e5f7f1, #f5fffc);
+            padding: 70px 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: #087f5b;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #607174;
+            margin-bottom: 28px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            min-height: 330px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #b7eadb, #e9fff9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 130px;
+        }
+
+
+        /* =========================
+           CATEGORIES
+        ========================= */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 18px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .category-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .category-card h3 {
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           PRODUCTS
+        ========================= */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+        }
+
+        .product-image {
+            height: 200px;
+            background: #f0f7f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 75px;
+            position: relative;
+        }
+
+        .discount {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #e03131;
+            color: white;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .prescription {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #fff3bf;
+            color: #7a5b00;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .brand {
+            color: #087f5b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 17px;
+            margin: 5px 0;
+        }
+
+        .generic {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .rating {
+            color: #f59f00;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #9aa4a4;
+            font-size: 13px;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .product-buttons button {
+            flex: 1;
+        }
+
+
+        /* =========================
+           OFFER BANNER
+        ========================= */
+
+        .offer-banner {
+            background: linear-gradient(110deg, #087f5b, #0ca678);
+            color: white;
+            border-radius: 18px;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .offer-banner h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .offer-banner p {
+            opacity: 0.9;
+        }
+
+        .offer-banner .btn {
+            background: white;
+            color: #087f5b;
+        }
+
+
+        /* =========================
+           HEALTH TIPS
+        ========================= */
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .tip-image {
+            height: 170px;
+            background: #dff5ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+        }
+
+        .tip-content {
+            padding: 20px;
+        }
+
+        .tip-content h3 {
+            margin-bottom: 8px;
+        }
+
+        .tip-content p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           TESTIMONIALS
+        ========================= */
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .testimonial-stars {
+            color: #f59f00;
+            margin-bottom: 12px;
+        }
+
+        .testimonial p {
+            color: #596969;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .customer {
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           NEWSLETTER
+        ========================= */
+
+        .newsletter {
+            background: #e5f7f1;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter p {
+            color: #617070;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 550px;
+            margin: auto;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #cddbd8;
+            border-radius: 8px;
+            outline: none;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #173b38;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #b9cfcc;
+            font-size: 14px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 8px;
+            color: #b9cfcc;
+            font-size: 14px;
+        }
+
+        footer li:hover {
+            color: white;
+        }
+
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #27534f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copyright {
+            border-top: 1px solid #315752;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            color: #9db6b2;
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           CART NOTIFICATION
+        ========================= */
+
+        .notification {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #087f5b;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: none;
+            z-index: 2000;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 250px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .topbar-content {
+                justify-content: center;
+            }
+
+            .topbar-content span:last-child {
+                display: none;
+            }
+
+            .header-main {
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .search-box {
+                order: 3;
+                width: 100%;
+                max-width: none;
+            }
+
+            .header-actions {
+                gap: 10px;
+            }
+
+            .header-action span:last-child {
+                display: none;
+            }
+
+            .nav {
+                overflow-x: auto;
+            }
+
+            .nav ul {
+                justify-content: flex-start;
+                width: max-content;
+                gap: 20px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .hero {
+                padding: 45px 0;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 30px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     TOP BAR
+========================= -->
+
+<div class="topbar">
+    <div class="container topbar-content">
+        <span>🚚 Free delivery on orders above ₹499</span>
+        <span>💊 Genuine medicines • Trusted healthcare</span>
+    </div>
+</div>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="container header-main">
+
+        <a href="#" class="logo">
+            Medi<span>Care</span>
+        </a>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search medicines, brands & health products..."
+            >
+            <button onclick="searchProducts()">🔍</button>
+        </div>
+
+        <div class="header-actions">
+
+            <div class="header-action">
+                <span class="icon">👤</span>
+                <span>Account</span>
+            </div>
+
+            <div class="header-action">
+                <span class="icon">❤️</span>
+                <span>Wishlist</span>
+            </div>
+
+            <div class="header-action" onclick="showCart()">
+                <span class="icon">🛒</span>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav">
+
+        <div class="container">
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#medicines">Medicines</a></li>
+                <li><a href="#healthcare">Healthcare</a></li>
+                <li><a href="#personal-care">Personal Care</a></li>
+                <li><a href="#devices">Medical Devices</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#tips">Health Tips</a></li>
+            </ul>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <h1>
+                Your Health,
+                <span>Our Priority.</span>
+            </h1>
+
+            <p>
+                Order genuine medicines, healthcare products,
+                wellness essentials and medical devices from
+                the comfort of your home.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#medicines" class="btn btn-primary">
+                    Shop Medicines
+                </a>
+
+                <button class="btn btn-outline"
+                        onclick="uploadPrescription()">
+                    📄 Upload Prescription
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            💊
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CATEGORIES
+========================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Shop by Category</h2>
+            <p>Everything you need for better health</p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card"
+                 onclick="filterCategory('Medicines')">
+                <div class="category-icon">💊</div>
+                <h3>Medicines</h3>
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('Healthcare')">
+                <div class="category-icon">🩺</div>
+                <h3>Healthcare</h3>
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('Personal Care')">
+                <div class="category-icon">🧴</div>
+                <h3>Personal Care</h3>
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('Baby Care')">
+                <div class="category-icon">👶</div>
+                <h3>Baby Care</h3>
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('Wellness')">
+                <div class="category-icon">💪</div>
+                <h3>Wellness</h3>
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('Medical Devices')">
+                <div class="category-icon">🩹</div>
+                <h3>Medical Devices</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURED MEDICINES
+========================= -->
+
+<section class="section" id="medicines">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Featured Medicines</h2>
+            <p>Popular medicines and healthcare essentials</p>
+        </div>
+
+        <div class="product-grid">
+
+
+            <!-- PRODUCT 1 -->
+
+            <article class="product-card"
+                     data-category="Medicines"
+                     data-name="Paracetamol 500mg"
+                     data-brand="Cipla">
+
+                <div class="product-image">
+
+                    <span class="discount">20% OFF</span>
+
+                    💊
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">Cipla</div>
+
+                    <h3 class="product-name">
+                        Paracetamol 500mg
+                    </h3>
+
+                    <div class="generic">
+                        Generic: Paracetamol
+                    </div>
+
+                    <div class="rating">
+                        ★★★★★ (128)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹40</span>
+                        <span class="old-price">₹50</span>
+                    </div>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="addToCart('Paracetamol 500mg',40)">
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="btn btn-outline"
+                            onclick="buyNow('Paracetamol 500mg')">
+                            Buy
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 2 -->
+
+            <article class="product-card"
+                     data-category="Healthcare"
+                     data-name="Vitamin C Tablets"
+                     data-brand="HealthPlus">
+
+                <div class="product-image">
+
+                    <span class="discount">15% OFF</span>
+
+                    🍊
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">HealthPlus</div>
+
+                    <h3 class="product-name">
+                        Vitamin C Tablets
+                    </h3>
+
+                    <div class="generic">
+                        Vitamin C 500mg
+                    </div>
+
+                    <div class="rating">
+                        ★★★★☆ (96)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹180</span>
+                        <span class="old-price">₹210</span>
+                    </div>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="addToCart('Vitamin C Tablets',180)">
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="btn btn-outline"
+                            onclick="buyNow('Vitamin C Tablets')">
+                            Buy
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 3 -->
+
+            <article class="product-card"
+                     data-category="Wellness"
+                     data-name="Multivitamin Tablets"
+                     data-brand="WellLife">
+
+                <div class="product-image">
+
+                    <span class="discount">25% OFF</span>
+
+                    💚
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">WellLife</div>
+
+                    <h3 class="product-name">
+                        Multivitamin Tablets
+                    </h3>
+
+                    <div class="generic">
+                        Vitamins & Minerals
+                    </div>
+
+                    <div class="rating">
+                        ★★★★★ (214)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹299</span>
+                        <span class="old-price">₹399</span>
+                    </div>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="addToCart('Multivitamin Tablets',299)">
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="btn btn-outline"
+                            onclick="buyNow('Multivitamin Tablets')">
+                            Buy
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 4 -->
+
+            <article class="product-card"
+                     data-category="Medical Devices"
+                     data-name="Digital Thermometer"
+                     data-brand="DrCare">
+
+                <div class="product-image">
+
+                    <span class="discount">10% OFF</span>
+
+                    🌡️
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">DrCare</div>
+
+                    <h3 class="product-name">
+                        Digital Thermometer
+                    </h3>
+
+                    <div class="generic">
+                        Digital Clinical Thermometer
+                    </div>
+
+                    <div class="rating">
+                        ★★★★☆ (72)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹225</span>
+                        <span class="old-price">₹250</span>
+                    </div>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="btn btn-primary"
+                            onclick="addToCart('Digital Thermometer',225)">
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="btn btn-outline"
+                            onclick="buyNow('Digital Thermometer')">
+                            Buy
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     OFFER
+========================= -->
+
+<section class="section" id="offers">
+
+    <div class="container">
+
+        <div class="offer-banner">
+
+            <div>
+                <h2>Get up to 30% OFF</h2>
+
+                <p>
+                    Save more on healthcare and wellness products.
+                    Use coupon code <strong>HEALTH30</strong>
+                </p>
+            </div>
+
+            <button class="btn"
+                    onclick="applyCoupon()">
+                Shop Offers
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BEST SELLERS
+========================= -->
+
+<section class="section" id="healthcare">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Best Sellers</h2>
+            <p>Our most popular healthcare products</p>
+        </div>
+
+        <div class="product-grid">
+
+            <article class="product-card">
+
+                <div class="product-image">
+                    🩺
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">HealthCare</div>
+
+                    <h3 class="product-name">
+                        Blood Pressure Monitor
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★ (184)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹1,299</span>
+                        <span class="old-price">₹1,599</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%"
+                        onclick="addToCart('Blood Pressure Monitor',1299)">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="product-card">
+
+                <div class="product-image">
+                    🩸
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">GlucoCare</div>
+
+                    <h3 class="product-name">
+                        Glucose Monitoring Kit
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆ (109)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹899</span>
+                        <span class="old-price">₹999</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%"
+                        onclick="addToCart('Glucose Monitoring Kit',899)">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="product-card">
+
+                <div class="product-image">
+                    💨
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">Respira</div>
+
+                    <h3 class="product-name">
+                        Nebulizer
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★ (87)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹1,499</span>
+                        <span class="old-price">₹1,799</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%"
+                        onclick="addToCart('Nebulizer',1499)">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="product-card">
+
+                <div class="product-image">
+                    ❤️
+                </div>
+
+                <div class="product-info">
+
+                    <div class="brand">PulseCare</div>
+
+                    <h3 class="product-name">
+                        Pulse Oximeter
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆ (143)
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price">₹699</span>
+                        <span class="old-price">₹899</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%"
+                        onclick="addToCart('Pulse Oximeter',699)">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HEALTH TIPS
+========================= -->
+
+<section class="section" id="tips">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Health Tips</h2>
+
+            <p>
+                Simple information to help you live healthier
+            </p>
+
+        </div>
+
+
+        <div class="tips-grid">
+
+            <article class="tip-card">
+
+                <div class="tip-image">
+                    🥗
+                </div>
+
+                <div class="tip-content">
+
+                    <h3>
+                        7 Tips for a Healthy Lifestyle
+                    </h3>
+
+                    <p>
+                        Learn simple daily habits that can
+                        help support your overall health.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="tip-card">
+
+                <div class="tip-image">
+                    💧
+                </div>
+
+                <div class="tip-content">
+
+                    <h3>
+                        Why Staying Hydrated Matters
+                    </h3>
+
+                    <p>
+                        Discover why adequate hydration is
+                        important throughout the day.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="tip-card">
+
+                <div class="tip-image">
+                    🏃
+                </div>
+
+                <div class="tip-content">
+
+                    <h3>
+                        Benefits of Regular Exercise
+                    </h3>
+
+                    <p>
+                        Regular physical activity can support
+                        cardiovascular and overall wellbeing.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TESTIMONIALS
+========================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>What Our Customers Say</h2>
+
+            <p>
+                Trusted by families for their healthcare needs
+            </p>
+
+        </div>
+
+
+        <div class="testimonial-grid">
+
+            <article class="testimonial">
+
+                <div class="testimonial-stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "The website is easy to use and my medicines
+                    were delivered quickly."
+                </p>
+
+                <div class="customer">
+                    — Rahul Sharma
+                </div>
+
+            </article>
+
+
+            <article class="testimonial">
+
+                <div class="testimonial-stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "Very convenient for ordering healthcare
+                    products from home."
+                </p>
+
+                <div class="customer">
+                    — Priya Mehta
+                </div>
+
+            </article>
+
+
+            <article class="testimonial">
+
+                <div class="testimonial-stars">
+                    ★★★★☆
+                </div>
+
+                <p>
+                    "The product information and ordering process
+                    are very straightforward."
+                </p>
+
+                <div class="customer">
+                    — Amit Patel
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     NEWSLETTER
+========================= -->
+
+<section class="newsletter">
+
+    <div class="container">
+
+        <h2>Stay Healthy, Stay Updated</h2>
+
+        <p>
+            Subscribe for health tips, offers and new products.
+        </p>
+
+        <form class="newsletter-form"
+              onsubmit="subscribeNewsletter(event)">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <button class="btn btn-primary"
+                    type="submit">
+                Subscribe
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>MediCare</h3>
+
+                <p>
+                    Your trusted online pharmacy for medicines,
+                    healthcare, wellness and personal care products.
+                </p>
+
+                <div class="social">
+
+                    <a href="#">f</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">◎</a>
+                    <a href="#">▶</a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h3>Shop</h3>
+
+                <ul>
+                    <li><a href="#">Medicines</a></li>
+                    <li><a href="#">Healthcare</a></li>
+                    <li><a href="#">Personal Care</a></li>
+                    <li><a href="#">Wellness</a></li>
+                    <li><a href="#">Medical Devices</a></li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h3>Customer Care</h3>
+
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">My Orders</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h3>Important</h3>
+
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Prescription Policy</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 MediCare. All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- NOTIFICATION -->
+
+<div class="notification" id="notification">
+    Product added to cart!
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    let cartCount = 0;
+
+
+    /* =========================
+       ADD TO CART
+    ========================= */
+
+    function addToCart(productName, price) {
+
+        cartCount++;
+
+        document.getElementById("cartCount").textContent =
+            cartCount;
+
+        showNotification(
+            productName + " added to cart!"
+        );
+    }
+
+
+    /* =========================
+       BUY NOW
+    ========================= */
+
+    function buyNow(productName) {
+
+        showNotification(
+            "Proceeding to checkout for " + productName
+        );
+
+        // Later:
+        // window.location.href = "checkout.html";
+    }
+
+
+    /* =========================
+       CART
+    ========================= */
+
+    function showCart() {
+
+        if (cartCount === 0) {
+
+            showNotification(
+                "Your cart is empty."
+            );
+
+        } else {
+
+            showNotification(
+                "You have " + cartCount +
+                " item(s) in your cart."
+            );
+
+            // Later:
+            // window.location.href = "cart.html";
+        }
+    }
+
+
+    /* =========================
+       NOTIFICATION
+    ========================= */
+
+    function showNotification(message) {
+
+        const notification =
+            document.getElementById("notification");
+
+        notification.textContent = message;
+
+        notification.style.display = "block";
+
+        setTimeout(function () {
+
+            notification.style.display = "none";
+
+        }, 2500);
+    }
+
+
+    /* =========================
+       SEARCH
+    ========================= */
+
+    function searchProducts() {
+
+        const searchValue =
+            document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+        const products =
+            document.querySelectorAll(".product-card");
+
+        if (!searchValue) {
+
+            products.forEach(function(product) {
+                product.style.display = "block";
+            });
+
+            return;
+        }
+
+
+        products.forEach(function(product) {
+
+            const name =
+                product.dataset.name || "";
+
+            const brand =
+                product.dataset.brand || "";
+
+            const searchableText =
+                (name + " " + brand).toLowerCase();
+
+            if (searchableText.includes(searchValue)) {
+
+                product.style.display = "block";
+
+            } else {
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+        document
+            .getElementById("medicines")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+    }
+
+
+    /* =========================
+       CATEGORY FILTER
+    ========================= */
+
+    function filterCategory(category) {
+
+        const products =
+            document.querySelectorAll(".product-card");
+
+        products.forEach(function(product) {
+
+            const productCategory =
+                product.dataset.category;
+
+            if (
+                !productCategory ||
+                productCategory === category
+            ) {
+
+                product.style.display = "block";
+
+            } else {
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+        document
+            .getElementById("medicines")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+    }
+
+
+    /* =========================
+       PRESCRIPTION
+    ========================= */
+
+    function uploadPrescription() {
+
+        showNotification(
+            "Prescription upload module will open here."
+        );
+
+        // Later:
+        // window.location.href =
+        // "prescription-upload.html";
+    }
+
+
+    /* =========================
+       COUPON
+    ========================= */
+
+    function applyCoupon() {
+
+        showNotification(
+            "Coupon HEALTH30 applied!"
+        );
+    }
+
+
+    /* =========================
+       NEWSLETTER
+    ========================= */
+
+    function subscribeNewsletter(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("email").value;
+
+        showNotification(
+            "Thank you for subscribing!"
+        );
+
+        document.getElementById("email").value = "";
+
+    }
+
+
+    /* =========================
+       SEARCH ON ENTER
+    ========================= */
+
+    document
+        .getElementById("searchInput")
+        .addEventListener("keypress", function(event) {
+
+            if (event.key === "Enter") {
+
+                searchProducts();
+
+            }
+
+        });
+
+</script>
+
+</body>
+</html>
